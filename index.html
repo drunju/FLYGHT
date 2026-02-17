@@ -8,7 +8,7 @@
     <script src="https://unpkg.com/@studio-freight/lenis@1.0.29/dist/lenis.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;400;500;700&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;400;500;700&family=Space+Grotesk:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <script>
       tailwind.config = {
         theme: {
@@ -16,15 +16,17 @@
             fontFamily: {
               display: ['Oswald', 'sans-serif'],
               sans: ['Space Grotesk', 'sans-serif'],
+              serif: ['Playfair Display', 'serif'],
             },
             colors: {
               aviation: {
-                black: '#050505',
-                dark: '#0a0a0a',
-                slate: '#1e293b',
-                blue: '#3b82f6',
+                white: '#FAFAFA',
+                offwhite: '#F5F7FA',
+                charcoal: '#111111',
+                slate: '#334155',
+                blue: '#0066CC',
+                gold: '#D4AF37',
                 accent: '#64748b',
-                white: '#ededed'
               }
             },
             backgroundImage: {
@@ -35,27 +37,9 @@
                 '0%': { transform: 'translateX(-100%) translateY(50%) rotate(10deg)' },
                 '100%': { transform: 'translateX(200vw) translateY(-100%) rotate(-10deg)' },
               },
-              'shake': {
-                '0%, 100%': { transform: 'translate(0, 0)' },
-                '10%': { transform: 'translate(-1px, -2px)' },
-                '20%': { transform: 'translate(2px, 1px)' },
-                '30%': { transform: 'translate(-2px, 2px)' },
-                '40%': { transform: 'translate(1px, -1px)' },
-                '50%': { transform: 'translate(-1px, 2px)' },
-                '60%': { transform: 'translate(2px, -2px)' },
-                '70%': { transform: 'translate(-2px, 1px)' },
-                '80%': { transform: 'translate(1px, -1px)' },
-                '90%': { transform: 'translate(-1px, 2px)' },
-              },
-              'runway-flow': {
-                '0%': { backgroundPosition: '50% 0px' },
-                '100%': { backgroundPosition: '50% 100px' }
-              }
             },
             animation: {
               'fly-across': 'fly-across 2s cubic-bezier(0.4, 0, 0.2, 1) forwards',
-              'shake': 'shake 0.5s cubic-bezier(.36,.07,.19,.97) infinite',
-              'runway-flow': 'runway-flow 0.2s linear infinite',
             }
           }
         }
@@ -63,23 +47,23 @@
     </script>
     <style>
       body {
-        background-color: #050505;
-        color: #ededed;
+        background-color: #FAFAFA;
+        color: #111111;
         overflow-x: hidden;
       }
       /* Hide scrollbar for cleaner look */
       ::-webkit-scrollbar {
-        width: 8px;
+        width: 6px;
       }
       ::-webkit-scrollbar-track {
-        background: #0a0a0a;
+        background: #FAFAFA;
       }
       ::-webkit-scrollbar-thumb {
-        background: #333;
+        background: #cbd5e1;
         border-radius: 4px;
       }
       ::-webkit-scrollbar-thumb:hover {
-        background: #555;
+        background: #94a3b8;
       }
       .lenis.lenis-smooth {
         scroll-behavior: auto !important;
@@ -92,10 +76,6 @@
       }
       .lenis.lenis-scrolling iframe {
         pointer-events: none;
-      }
-      .perspective-container {
-        perspective: 1000px;
-        transform-style: preserve-3d;
       }
     </style>
   <script type="importmap">

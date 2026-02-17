@@ -16,7 +16,6 @@ declare global {
 }
 
 const App: React.FC = () => {
-  const [hasLaunched, setHasLaunched] = useState(false);
   const [flash, setFlash] = useState(false);
   
   const lenisRef = useRef<any>(null);
@@ -48,34 +47,29 @@ const App: React.FC = () => {
     }
   }, []);
 
-  const initiateTakeOff = async () => {
+  const handleTakeOffStart = () => {
     // 1. Audio and Visual Feedback immediately on press
     audioEngine.triggerLaunch();
     setFlash(true);
     setTimeout(() => setFlash(false), 300); // Quick flash
+  };
 
-    // 2. Wait for the full "Lift off" animation in Hero (approx 1.5s)
-    await new Promise(r => setTimeout(r, 1500));
-    
-    // 3. Stop Sound & Transition
+  const handleSequenceComplete = () => {
+    // 2. Stop Sound & Transition when Hero sequence is done
     audioEngine.stop();
-    setHasLaunched(true);
 
-    // 4. Trigger Scroll Transition
+    // 3. Trigger Scroll Transition
     if (lenisRef.current && firstSectionRef.current) {
-        // Small delay to allow Hero fade-out to start
-        setTimeout(() => {
-            lenisRef.current.scrollTo(firstSectionRef.current, {
-                offset: 0,
-                duration: 2.0, // Smooth glide to content
-                easing: (t: number) => t === 1 ? 1 : 1 - Math.pow(2, -10 * t) // Quintic Out
-            });
-        }, 100);
+        lenisRef.current.scrollTo(firstSectionRef.current, {
+            offset: 0,
+            duration: 2.5, // Smooth, heavy glide to content
+            easing: (t: number) => t === 1 ? 1 : 1 - Math.pow(2, -10 * t) // Quintic Out
+        });
     }
   };
 
   return (
-    <div className="bg-aviation-black text-aviation-white min-h-screen selection:bg-aviation-blue/30 selection:text-white">
+    <div className="bg-aviation-white text-aviation-charcoal min-h-screen selection:bg-aviation-blue/20 selection:text-aviation-blue">
       <NoiseOverlay />
       
       {/* Flash Overlay for Takeoff */}
@@ -83,15 +77,18 @@ const App: React.FC = () => {
         {flash && (
             <motion.div 
                 initial={{ opacity: 0 }}
-                animate={{ opacity: 0.15 }} // Very subtle flash
+                animate={{ opacity: 0.3 }} // Subtle white flash
                 exit={{ opacity: 0 }}
-                className="fixed inset-0 bg-white z-[60] pointer-events-none mix-blend-overlay"
+                className="fixed inset-0 bg-white z-[60] pointer-events-none"
             />
         )}
       </AnimatePresence>
 
       <main className="relative">
-        <Hero onTakeOff={initiateTakeOff} isHidden={hasLaunched} />
+        <Hero 
+            onTakeOffStart={handleTakeOffStart} 
+            onSequenceComplete={handleSequenceComplete} 
+        />
 
         {/* Progress Indicator */}
         <FlightProgress />

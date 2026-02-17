@@ -1,3 +1,4 @@
+
 export interface Film {
   id: string;
   number: string;
@@ -7,7 +8,7 @@ export interface Film {
   director: string;
   description: string; // Initially static, then enriched by Gemini
   generatedFact?: string; // Content from Gemini
-  iconType: 'jet' | 'rocket' | 'bicycle' | 'house' | 'dragon' | 'xwing';
+  iconType: 'jet' | 'rocket' | 'biplane' | 'spitfire' | 'satellite' | 'dragon';
   imageUrl: string;
 }
 
