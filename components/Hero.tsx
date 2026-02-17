@@ -100,14 +100,15 @@ export const Hero: React.FC<HeroProps> = ({ onTakeOffStart, onSequenceComplete }
                 exit={{ opacity: 0, transition: { duration: 1.5 } }}
                 className="absolute inset-0 z-0"
             >
+                {/* Minimalist Plane Silhouette Background */}
                 <img 
-                    src="https://images.unsplash.com/photo-1506947411487-a56738267384?q=80&w=2600&auto=format&fit=crop" 
-                    alt="Blue Sky" 
-                    className="w-full h-full object-cover"
+                    src="https://images.unsplash.com/photo-1436891620547-0684061d3489?q=80&w=2669&auto=format&fit=crop" 
+                    alt="Plane Silhouette" 
+                    className="w-full h-full object-cover object-center opacity-80"
                 />
-                {/* White Overlay for text legibility */}
-                <div className="absolute inset-0 bg-white/30 backdrop-blur-[2px]"></div>
-                <div className="absolute inset-0 bg-gradient-to-b from-white/60 via-transparent to-white/60"></div>
+                {/* White Overlay for text legibility - stronger at bottom/top */}
+                <div className="absolute inset-0 bg-white/40 backdrop-blur-[1px]"></div>
+                <div className="absolute inset-0 bg-gradient-to-b from-white via-white/20 to-white"></div>
             </motion.div>
         )}
       </AnimatePresence>
@@ -175,7 +176,7 @@ export const Hero: React.FC<HeroProps> = ({ onTakeOffStart, onSequenceComplete }
                         whileTap={phase === 'idle' ? { scale: 0.95 } : {}}
                         animate={phase !== 'idle' ? { scale: 0.9, opacity: 0, y: 10, filter: "blur(5px)" } : {}}
                         transition={{ duration: 0.3 }}
-                        className="group relative inline-flex items-center justify-center px-10 py-4 overflow-hidden rounded-full bg-aviation-white border border-aviation-blue/30 shadow-lg hover:shadow-aviation-blue/20 transition-all duration-300"
+                        className="group relative inline-flex items-center justify-center px-10 py-4 overflow-hidden rounded-full bg-aviation-white/80 backdrop-blur-sm border border-aviation-blue/30 shadow-lg hover:shadow-aviation-blue/20 transition-all duration-300"
                     >
                         <span className="relative z-10 font-sans tracking-[0.2em] uppercase text-sm font-bold text-aviation-blue">
                             Take Off
