@@ -5,8 +5,8 @@ import { FlightProgress } from './components/FlightProgress';
 import { NoiseOverlay } from './components/NoiseOverlay';
 import { Footer } from './components/Footer';
 import { INITIAL_FILMS } from './constants';
-import { Plane } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { audioEngine } from './utils/audioEngine';
 
 // Declare Lenis globally as it's loaded via CDN
 declare global {
@@ -16,7 +16,9 @@ declare global {
 }
 
 const App: React.FC = () => {
-  const [isFlying, setIsFlying] = useState(false);
+  const [hasLaunched, setHasLaunched] = useState(false);
+  const [flash, setFlash] = useState(false);
+  
   const lenisRef = useRef<any>(null);
   const firstSectionRef = useRef<HTMLDivElement>(null);
 
@@ -46,31 +48,51 @@ const App: React.FC = () => {
     }
   }, []);
 
-  const handleTakeOff = () => {
-    setIsFlying(true);
+  const initiateTakeOff = async () => {
+    // 1. Audio and Visual Feedback immediately on press
+    audioEngine.triggerLaunch();
+    setFlash(true);
+    setTimeout(() => setFlash(false), 300); // Quick flash
+
+    // 2. Wait for the full "Lift off" animation in Hero (approx 1.5s)
+    await new Promise(r => setTimeout(r, 1500));
     
-    // Trigger scroll after animation starts
-    setTimeout(() => {
-        if (lenisRef.current && firstSectionRef.current) {
+    // 3. Stop Sound & Transition
+    audioEngine.stop();
+    setHasLaunched(true);
+
+    // 4. Trigger Scroll Transition
+    if (lenisRef.current && firstSectionRef.current) {
+        // Small delay to allow Hero fade-out to start
+        setTimeout(() => {
             lenisRef.current.scrollTo(firstSectionRef.current, {
                 offset: 0,
-                duration: 2,
-                easing: (t: number) => t === 1 ? 1 : 1 - Math.pow(2, -10 * t) // Quint out
+                duration: 2.0, // Smooth glide to content
+                easing: (t: number) => t === 1 ? 1 : 1 - Math.pow(2, -10 * t) // Quintic Out
             });
-        }
-    }, 400);
-
-    // Reset flying state animation after transition
-    setTimeout(() => setIsFlying(false), 2500);
+        }, 100);
+    }
   };
 
   return (
     <div className="bg-aviation-black text-aviation-white min-h-screen selection:bg-aviation-blue/30 selection:text-white">
       <NoiseOverlay />
       
-      <main>
-        <Hero onTakeOff={handleTakeOff} />
-        
+      {/* Flash Overlay for Takeoff */}
+      <AnimatePresence>
+        {flash && (
+            <motion.div 
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 0.15 }} // Very subtle flash
+                exit={{ opacity: 0 }}
+                className="fixed inset-0 bg-white z-[60] pointer-events-none mix-blend-overlay"
+            />
+        )}
+      </AnimatePresence>
+
+      <main className="relative">
+        <Hero onTakeOff={initiateTakeOff} isHidden={hasLaunched} />
+
         {/* Progress Indicator */}
         <FlightProgress />
 
@@ -82,40 +104,6 @@ const App: React.FC = () => {
       </main>
 
       <Footer />
-
-      {/* Take Off Animation Overlay */}
-      <AnimatePresence>
-        {isFlying && (
-          <motion.div 
-            className="fixed inset-0 z-50 pointer-events-none flex items-center justify-center overflow-hidden"
-            initial={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            {/* Speed Lines */}
-            <motion.div 
-                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent"
-                initial={{ x: '-100%' }}
-                animate={{ x: '200%' }}
-                transition={{ duration: 0.8, ease: 'easeIn' }}
-            />
-            
-            {/* The Plane */}
-            <motion.div
-                className="text-aviation-white drop-shadow-[0_0_15px_rgba(255,255,255,0.5)]"
-                initial={{ x: '-100vw', y: '100vh', scale: 0.5, rotate: 45 }}
-                animate={{ x: '100vw', y: '-100vh', scale: 1.5, rotate: 45 }}
-                transition={{ duration: 1.5, ease: "easeInOut" }}
-            >
-                <Plane size={120} strokeWidth={1} fill="white" fillOpacity={0.1} />
-                {/* Contrail */}
-                <motion.div 
-                    className="absolute top-1/2 left-0 w-[500px] h-1 bg-gradient-to-r from-transparent to-white/40 blur-sm -translate-x-full"
-                />
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 };
